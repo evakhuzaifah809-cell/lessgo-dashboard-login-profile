@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>LessGO Auth</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-box" id="authBox">
+
+    <!-- IMAGE -->
+    <div class="image-panel">
+      <img src="forest2.jpg" alt="Forest">
+    </div>
+
+    <!-- FORM -->
+    <div class="form-panel">
+
+      <!-- LOGIN -->
+      <div class="form login-form">
+        <h2>Hi, Buddy</h2>
+        <p class="subtitle">Welcome to LessGO</p>
+
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+
+        <a class="forgot">Forgot Password?</a>
+
+        <button class="google-btn">
+          <img src="google.png" alt="Google">
+          <span>Login with Google</span>
+        </button>
+
+        <button class="main-btn">Login</button>
+
+        <p class="switch">
+          Don’t have an account?
+          <span onclick="toggleAuth()">Sign Up</span>
+        </p>
+      </div>
+
+      <!-- SIGN UP -->
+      <div class="form signup-form">
+        <h2>Hi, Buddy</h2>
+        <p class="subtitle">Welcome to LessGO</p>
+
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+
+        <button class="google-btn">
+          <img src="google.png" alt="Google">
+          <span>Sign up with Google</span>
+        </button>
+
+        <button class="main-btn">Sign Up</button>
+
+        <p class="switch">
+          Already have an account?
+          <span onclick="toggleAuth()">Login</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>LessGO</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="logo.png" class="logo-img">
+      <h1 class="logo-text">LessGO</h1>
+    </div>
+
+    <nav class="menu">
+      <a class="menu-item active" data-page="dashboard">Dashboard</a>
+      <a class="menu-item" data-page="calculator">Calculator</a>
+      <a class="menu-item" data-page="community">Community</a>
+      <a class="menu-item" data-page="goals">Goals</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <img src="sidebar-img.png">
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <section id="dashboard" class="page active-page">
+      <h2>Dashboard</h2>
+       <div class="dashboard-grid">
+
+    <!-- PROGRESS GOALS -->
+    <div class="dash-card">
+      <h3>Progress Goals</h3>
+      <canvas id="goalsChart"></canvas>
+      <p class="dash-info">65% tercapai</p>
+    </div>
+
+    <!-- CHALLENGE & COMMUNITY -->
+    <div class="dash-card">
+      <h3>Challenge & Community</h3>
+      <canvas id="communityChart"></canvas>
+      <p class="dash-info">Aktivitas kamu</p>
+    </div>
+
+    <!-- HISTORI KALKULATOR -->
+    <div class="dash-card wide">
+      <h3>Histori Kalkulator</h3>
+      <canvas id="historyChart"></canvas>
+    </div>
+
+  </div>
+    </section>
+
+    <!-- CALCULATOR MENU -->
+    <section id="calculator" class="page">
+      <div class="panel">
+        <h2>Hitung Jejak Karbon</h2>
+
+        <div class="calculator-menu">
+          <button class="calc-btn" data-target="transportasi">
+            <img src="motor.png" class="calc-icon">
+            Hitung Jejak Karbon Transportasi
+          </button>
+
+          <button class="calc-btn" data-target="listrik">
+            <img src="mobil.png" class="calc-icon">
+            Hitung Jejak Karbon Listrik
+          </button>
+
+          <button class="calc-btn" data-target="konsumsi">
+            <img src="transmum.png" class="calc-icon">
+            Hitung Jejak Karbon Konsumsi
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSPORTASI -->
+    <section id="transportasi" class="page">
+      <div class="panel">
+        <h2>Hitung Jejak Karbon Transportasi</h2>
+
+        <div class="card">
+          <label>Kategori</label>
+          <select id="kategori">
+            <option value="motor">Motor</option>
+            <option value="mobil">Mobil</option>
+            <option value="transum">Transportasi Umum</option>
+          </select>
+
+          <label>Jarak (km)</label>
+          <input type="number" id="jarak" placeholder="Contoh: 12">
+
+          <button onclick="hitungKarbon()">Hitung</button>
+
+          <p id="hasil"></p>
+
+          <button class="back-btn" onclick="backToCalculator()">← Kembali</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="listrik" class="page">
+  <div class="panel">
+    <h2>Hitung Jejak Karbon Listrik</h2>
+
+    <div class="card">
+      <label>Pemakaian Listrik (kWh / bulan)</label>
+      <input type="number" id="kwh" placeholder="Contoh: 350">
+
+      <button onclick="hitungListrik()">Hitung</button>
+
+      <p id="hasil-listrik"></p>
+
+      <button class="back-btn" onclick="backToCalculator()">← Kembali</button>
+    </div>
+  </div>
+</section>
+
+<section id="konsumsi" class="page">
+  <div class="panel">
+    <h2>Hitung Jejak Karbon Konsumsi</h2>
+
+    <div class="card">
+      <label>Jenis Makanan</label>
+      <select id="jenis-konsumsi">
+        <option value="telur">Telur</option>
+        <option value="ikan">Ikan</option>
+        <option value="daging">Daging</option>
+      </select>
+
+      <label>Jumlah (porsi)</label>
+      <input type="number" id="jumlah-konsumsi" placeholder="Contoh: 2">
+
+      <button onclick="hitungKonsumsi()">Hitung</button>
+
+      <p id="hasil-konsumsi"></p>
+
+      <button class="back-btn" onclick="backToCalculator()">← Kembali</button>
+    </div>
+  </div>
+</section>
+
+
+    <section id="community" class="page">
+  <h2>Community</h2>
+
+  <div class="community-header">
+    <button class="add-community-btn" onclick="openAddCommunity()">+ Add Community</button>
+  </div>
+
+  <div class="community-grid">
+    <div class="community-card" onclick="openChat('Eco Riders')">
+      <img src="community1.png">
+      <h4>Eco Riders</h4>
+    </div>
+
+    
+
+    <div class="community-card" onclick="openChat('Green Foodies')">
+      <img src="community2.png">
+      <h4>Green Foodies</h4>
+    </div>
+
+    <div class="community-card" onclick="openChat('Zero Waste')">
+      <img src="community3.png">
+      <h4>Zero Waste</h4>
+    </div>
+
+    <div class="community-card" onclick="openChat('Bike to Work')">
+      <img src="community4.png">
+      <h4>Bike to Work</h4>
+    </div>
+
+    <div class="community-card" onclick="openChat('Climate Action')">
+      <img src="community5.png">
+      <h4>Climate Action</h4>
+    </div>
+  </div>
+</section>
+
+<section id="chat" class="page">
+  <div class="chat-container">
+    <div class="chat-header">
+      <button onclick="backToCommunity()">←</button>
+      <h3 id="chat-title">Community Chat</h3>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Ketik pesan...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</section>
+
+
+    <section id="goals" class="page">
+
+  <!-- HEADER -->
+  <div class="goals-header">
+    <h2>Goal Timeline</h2>
+
+    <div class="goals-actions">
+      <input type="text" placeholder="Search here..." class="goal-search">
+      <button class="add-goal-btn">+ Add Goal</button>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="goals-summary">
+    <div class="summary-item">
+      <h4>Goal</h4>
+      <p>2 goals</p>
+    </div>
+
+    <div class="summary-divider"></div>
+
+    <div class="summary-item">
+      <h4>Goal Achievement</h4>
+      <p>2 Achievements</p>
+    </div>
+  </div>
+
+  <!-- ON PROGRESS -->
+  <div class="goal-section">
+    <h3>On Progress</h3>
+
+    <div class="goal-card">
+      <h4>Reduce Electricity Usage</h4>
+      <p>Target: -20% per month</p>
+      <span class="goal-status progress">On Progress</span>
+    </div>
+
+    <div class="goal-card">
+      <h4>Bike to Work</h4>
+      <p>3x per week</p>
+      <span class="goal-status progress">On Progress</span>
+    </div>
+  </div>
+
+  <!-- GOAL DONE -->
+  <div class="goal-section">
+    <h3>Goal Done</h3>
+
+    <div class="goal-card done">
+      <h4>Bring Tumbler Daily</h4>
+      <p>Completed</p>
+      <span class="goal-status done">Done</span>
+    </div>
+  </div>
+
+</section>
+
+
+  </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+
+
+</body>
+</html>

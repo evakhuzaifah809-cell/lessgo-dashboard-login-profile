@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>LessGO | Profile</title>
+  <link rel="stylesheet" href="profile.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- PROFILE CARD -->
+  <div class="profile-card">
+    <img src="accountIcon.png" class="avatar">
+    <div>
+      <h2>Hi, Buddy 👋</h2>
+      <p>Email: buddy@google.com</p>
+      <p>Status: Active Member</p>
+      <p>Joined: January 2025</p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD GRID -->
+  <div class="dashboard-grid">
+
+    <!-- GOALS -->
+    <div class="card">
+      <h3>Goals Progress</h3>
+      <div class="chart-box">
+        <canvas id="goalsChart"></canvas>
+      </div>
+    </div>
+
+    <!-- CHALLENGE -->
+    <div class="card">
+      <h3>Challenge Progress</h3>
+      <div class="chart-box">
+        <canvas id="challengeChart"></canvas>
+      </div>
+    </div>
+
+    <!-- CALCULATOR HISTORY -->
+    <div class="card wide">
+      <h3>Calculator History</h3>
+      <div class="chart-box">
+        <canvas id="calculatorChart"></canvas>
+      </div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div class="card wide">
+      <h3>My Communities</h3>
+      <div class="community-list">
+        <div class="community">
+          <img src="community1.png">
+          <span>Community 1</span>
+        </div>
+        <div class="community">
+          <img src="community2.png">
+          <span>Community 2</span>
+        </div>
+        <div class="community">
+          <img src="community3.png">
+          <span>Community 3</span>
+        </div>
+        <div class="community">
+          <img src="community4.png">
+          <span>Community 4</span>
+        </div>
+        <div class="community">
+          <img src="community5.png  ">
+          <span>Community 5</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="profile.js"></script>
+</body>
+</html>

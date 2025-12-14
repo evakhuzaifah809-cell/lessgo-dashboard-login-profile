@@ -1,0 +1,445 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-image: url("i.png");
+  background-repeat: no-repeat;
+  background-size: cover;        /* FULL layar, proporsional */
+  background-position: center;   /* TIDAK geser kiri/kanan */
+  background-attachment: fixed;  /* biar gak ikut geser */
+  overflow: hidden;
+}
+
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: #e1efe4;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.logo-img {
+  width: 60px;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1f5b2e;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.menu-item {
+  color: #9bb7a0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.menu-item.active {
+  background: #1f5b2e;
+  color: white;
+}
+
+.sidebar-footer {
+  margin-top: 300px;
+  text-align: center;
+}
+
+.sidebar-footer img {
+  width: 130px;
+}
+
+/* CONTENT */
+.content {
+  flex: 1;
+  padding: 32px;
+}
+
+.page {
+  display: none;
+}
+
+.active-page {
+  display: block;
+}
+
+/* PANEL */
+.panel {
+  background: #e1efe4;
+  padding: 48px;
+  border-radius: 28px;
+  min-height: 85vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* CALCULATOR MENU */
+.calculator-menu {
+  margin-top: 32px;
+  max-width: 680px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.calc-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  padding: 18px 22px;
+  border-radius: 18px;
+  border: none;
+
+  background: white;
+  color: #1f5b2e;
+  font-weight: 600;
+  text-align: left;
+
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+.calc-btn.active {
+  background: #2e7d32;
+  color: white;
+}
+
+.calc-icon {
+  width: 34px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 36px;
+  border-radius: 22px;
+
+  width: 100%;
+  max-width: 560px;
+  margin-top: 32px;
+
+  box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+}
+
+.card label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.card input,
+.card select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+.card button {
+  margin-top: 20px;
+  padding: 14px;
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  background: #1f5b2e;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#hasil {
+  margin-top: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.back-btn {
+  background: transparent;
+  color: #1f5b2e;
+  font-weight: 600;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.dash-card {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.dash-card h3 {
+  margin-bottom: 16px;
+  color: #1f5b2e;
+}
+
+.dash-card.wide {
+  grid-column: span 2;
+}
+
+.dash-info {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: 600;
+  color: #1f5b2e;
+}
+
+.dash-card canvas {
+  max-width: 260px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* BATASI TINGGI HISTORI */
+.dash-card.wide {
+  max-height: 300px;        /* 🔥 atur tinggi card */
+  overflow: hidden;
+}
+
+/* KHUSUS CANVAS HISTORI */
+#historyChart {
+  height: 180px !important; /* 🔥 tinggi grafik */
+}
+
+/* ===== COMMUNITY ===== */
+.community-header {
+  margin: 20px 0;
+}
+
+.add-community-btn {
+  background: #1f5b2e;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.community-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 700px;
+}
+
+
+.community-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  background: white;
+  border-radius: 18px;
+  padding: 16px 20px;
+
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.community-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+
+.community-card img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.community-card h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #1f5b2e;
+}
+
+.community-desc {
+  font-size: 13px;
+  color: #6b8f74;
+}
+
+
+/* ===== CHAT ===== */
+.chat-container {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  border-radius: 20px;
+  height: 75vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.message {
+  background: #e1efe4;
+  padding: 10px 14px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+}
+
+.chat-input button {
+  background: #1f5b2e;
+  color: white;
+  border-radius: 12px;
+  border: none;
+  padding: 12px 18px;
+}
+
+/* ===== GOALS ===== */
+.goals-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.goals-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.goal-search {
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: none;
+  width: 220px;
+}
+
+.add-goal-btn {
+  background: #1f5b2e;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* SUMMARY */
+.goals-summary {
+  display: flex;
+  align-items: center;
+  background: #d7eadb;
+  padding: 24px;
+  border-radius: 22px;
+  margin: 24px 0;
+}
+
+.summary-item {
+  flex: 1;
+}
+
+.summary-divider {
+  width: 2px;
+  height: 40px;
+  background: #1f5b2e;
+  margin: 0 24px;
+}
+
+/* GOAL LIST */
+.goal-section {
+  margin-top: 32px;
+}
+
+.goal-card {
+  background: white;
+  padding: 20px 24px;
+  border-radius: 18px;
+  margin-top: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.goal-status {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.goal-status.progress {
+  background: #cfe4d3;
+  color: #1f5b2e;
+}
+
+.goal-status.done {
+  background: #1f5b2e;
+  color: white;
+}
+
+.goal-card.done {
+  opacity: 0.85;
+}
+
